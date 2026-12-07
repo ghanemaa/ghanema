@@ -93,18 +93,43 @@ dialog.cart-drawer{position:fixed;inset-block:0;inset-inline:auto 0;margin:0;wid
 .cart-item[hidden]{display:none}
 .cart-item h2{font-size:1.25rem;margin-bottom:4px}
 .cart-drawer .cart-item p{margin-top:0}
-.cart-return{color:var(--accent)}
+.cart-buttons{display:grid;gap:12px;margin-top:18px}
+.cart-return{margin:0}
+.cart-return a,.cart-actions .button,.cart-actions .edit{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:10px 16px;text-align:center;text-decoration:none}
+.cart-return a{border:1px solid #926170;color:var(--accent)}
+.cart-actions{display:grid;gap:12px;margin:0}
 @media(max-width:380px){.cart-item{grid-template-columns:1fr}.cart-item img{max-width:110px}}
 .order-notice{padding:12px 14px;background:#25181e;border-inline-start:3px solid var(--accent)}
 #shipping-confirmation{width:min(calc(100% - 32px),460px)}
 #shipping-confirmation .review-heading{gap:14px}
 #instapay-status:empty{display:none}
+.announcement{padding:7px 18px;background:var(--wine);color:#fff;text-align:center;font-size:.875rem;letter-spacing:.04em}
+.hero-copy,.collection .editorial{animation:soft-rise .7s ease both}
+.collection .editorial{animation-delay:.12s}
+@keyframes soft-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:24px;background:#b99ba2;border:1px solid #b99ba2}
+.feature-strip span{display:grid;place-items:center;min-height:54px;padding:8px;background:var(--paper);color:#38272c;text-align:center;font-size:.9rem}
+.product-zoom{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;cursor:zoom-in}
+.product-zoom img{transition:transform .35s ease}
+.product-zoom:hover img{transform:scale(1.02)}
+.zoom-hint{position:absolute;inset-inline-end:10px;inset-block-end:10px;padding:5px 9px;background:#171113d9;color:#fff;font-size:.8rem}
+.image-lightbox{width:min(calc(100% - 24px),900px);padding:12px;background:#171113;border:1px solid #926170}
+.image-lightbox img{width:100%;max-height:80vh;object-fit:contain}
+.image-lightbox .close{position:absolute;inset-block-start:18px;inset-inline-end:18px;background:#25181e}
+.mobile-cart-cta{display:none}
+@media(max-width:740px){
+ .feature-strip{grid-template-columns:1fr}
+ .mobile-cart-cta{position:fixed;z-index:8;inset-inline:16px;inset-block-end:14px;display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 16px;border:1px solid #c1738b;background:var(--wine);color:#fff;font:inherit;box-shadow:0 8px 28px #0008}
+ body{padding-bottom:78px}
+}
+@media(prefers-reduced-motion:reduce){.hero-copy,.collection .editorial{animation:none}.product-zoom img{transition:none}}
 </style>
 </head>
 <body id="top">
 <div id="app"></div>
 <noscript>Enable JavaScript to open the GHANEMA shop.</noscript>
 <template id="shop-en">
+<div class="announcement">Natural leather · Every piece is one of a kind</div>
 <header class="wrap header">
 <a href="#top" class="wordmark" lang="en">GHANEMA</a>
 <div class="header-actions">
@@ -125,7 +150,10 @@ dialog.cart-drawer{position:fixed;inset-block:0;inset-inline:auto 0;margin:0;wid
 <section id="collection" class="collection">
 <div class="wrap editorial">
 <figure>
+<button class="product-zoom" id="zoom-product" type="button" aria-label="View Éclipse up close">
 <img data-asset="celeste-cardholder.webp" width="1535" height="1024" loading="lazy" alt="Éclipse cardholder with a white croc-embossed band and black-and-white cowhide">
+<span class="zoom-hint">View details</span>
+</button>
 <figcaption>White accent band and white stitching</figcaption>
 </figure>
 <div>
@@ -133,18 +161,15 @@ dialog.cart-drawer{position:fixed;inset-block:0;inset-inline:auto 0;margin:0;wid
 <h2>Every piece has its own markings.</h2>
 <p>Éclipse is made entirely from natural leather. The markings vary from piece to piece, so your cardholder may look a little different from the photo.</p>
 <dl><div><dt>Dimensions</dt><dd>10.5 × 8 cm</dd></div><div><dt>Card pockets</dt><dd>3 slots · front, top and back</dd></div></dl>
+<div class="feature-strip"><span>Natural leather</span><span>One-of-a-kind markings</span><span>Three card slots</span></div>
 <div class="actions"><button class="button" id="add-to-cart" type="button" lang="en">Add to cart</button><span class="price">EGP 800</span></div>
 </div>
 </div>
 </section>
-<section id="delivery" class="wrap delivery">
-<h2>Shipping &amp; order confirmation</h2>
-<p>Shipping within Egypt is EGP 80. Delivery takes 2–10 business days after your order is confirmed.</p>
-<p>To confirm your order, pay a 50% deposit on the total including shipping via InstaPay. We’ll share the payment details on WhatsApp, where you can send the transfer screenshot.</p>
-<a href="https://wa.me/201028335235" target="_blank" rel="noopener noreferrer">Contact us on WhatsApp</a>
-</section>
 </main>
+<button class="mobile-cart-cta" id="mobile-add" type="button">Add to cart · EGP 800</button>
 <footer class="wrap footer"><a href="#top" class="wordmark" lang="en">GHANEMA</a><span lang="en" dir="ltr">A little attitude, a lot of style.</span></footer>
+<dialog class="image-lightbox" id="image-lightbox"><form method="dialog"><button class="close" aria-label="Close image">×</button></form><img data-asset="celeste-cardholder.webp" alt="Éclipse cardholder close view"></dialog>
 <dialog id="cart" class="cart-drawer" aria-labelledby="cart-title">
 <div class="review-heading">
 <h2 id="cart-title">Shopping cart</h2>
@@ -163,14 +188,17 @@ dialog.cart-drawer{position:fixed;inset-block:0;inset-inline:auto 0;margin:0;wid
 </div>
 </div>
 </section>
+<div class="cart-buttons">
 <p class="cart-return"><a id="continue-shopping" href="#collection">Continue shopping</a></p>
-<div id="cart-actions" class="actions cart-actions" hidden>
+<div id="cart-actions" class="cart-actions" hidden>
 <a class="button" id="cart-checkout" href="?page=checkout&amp;lang=en">Checkout</a>
 <button class="edit" id="clear-cart" type="button">Remove from cart</button>
+</div>
 </div>
 </dialog>
 </template>
 <template id="shop-ar">
+<div class="announcement">جلد طبيعي · كل قطعة بنقشة مميزة</div>
 <header class="wrap header">
 <a href="#top" class="wordmark" lang="en">GHANEMA</a>
 <div class="header-actions">
@@ -191,7 +219,10 @@ dialog.cart-drawer{position:fixed;inset-block:0;inset-inline:auto 0;margin:0;wid
 <section id="collection" class="collection">
 <div class="wrap editorial">
 <figure>
+<button class="product-zoom" id="zoom-product" type="button" aria-label="شاهدي Éclipse عن قرب">
 <img data-asset="celeste-cardholder.webp" width="1535" height="1024" loading="lazy" alt="كارد هولدر Éclipse بشريط أبيض بنقشة تمساح وجلد بقري بالأبيض والأسود">
+<span class="zoom-hint">شاهدي التفاصيل</span>
+</button>
 <figcaption>معاينة تصميم بالشريط الأبيض والخياطة البيضاء</figcaption>
 </figure>
 <div>
@@ -199,18 +230,15 @@ dialog.cart-drawer{position:fixed;inset-block:0;inset-inline:auto 0;margin:0;wid
 <h2>نقشة بتختلف من قطعة للتانية.</h2>
 <p>الكارد هولدر مصنوع بالكامل من جلد طبيعي، عشان كده النقشة بتختلف من قطعة للتانية، والقطعة اللي هتوصلك ممكن تختلف شوية عن الصورة.</p>
 <dl><div><dt>المقاس</dt><dd>١٠٫٥ × ٨ سم</dd></div><div><dt>تقسيم البطاقات</dt><dd>٣ فتحات · أمامية وعلوية وخلفية</dd></div></dl>
+<div class="feature-strip"><span>جلد طبيعي</span><span>كل قطعة بنقشة مختلفة</span><span>٣ فتحات للبطاقات</span></div>
 <div class="actions"><button class="button" id="add-to-cart" type="button" lang="en">Add to cart</button><span class="price">٨٠٠ جنيه</span></div>
 </div>
 </div>
 </section>
-<section id="delivery" class="wrap delivery">
-<h2>الشحن وتأكيد الطلب</h2>
-<p>الشحن داخل مصر بـ٨٠ جنيه. التوصيل خلال ٢–١٠ أيام عمل من تأكيد الطلب.</p>
-<p>لتأكيد الطلب، ادفعي ديبوزت ٥٠٪ من الإجمالي شامل الشحن عبر InstaPay. هنبعت لكِ بيانات التحويل على واتساب، وبعد التحويل ابعتي صورة الإيصال في نفس المحادثة.</p>
-<a href="https://wa.me/201028335235" target="_blank" rel="noopener noreferrer">تواصلي على واتساب</a>
-</section>
 </main>
+<button class="mobile-cart-cta" id="mobile-add" type="button">Add to cart · ٨٠٠ جنيه</button>
 <footer class="wrap footer"><a href="#top" class="wordmark" lang="en">GHANEMA</a><span lang="en" dir="ltr">A little attitude, a lot of style.</span></footer>
+<dialog class="image-lightbox" id="image-lightbox"><form method="dialog"><button class="close" aria-label="إغلاق الصورة">×</button></form><img data-asset="celeste-cardholder.webp" alt="كارد هولدر Éclipse عن قرب"></dialog>
 <dialog id="cart" class="cart-drawer" aria-labelledby="cart-title">
 <div class="review-heading">
 <h2 id="cart-title">سلة التسوق</h2>
@@ -229,10 +257,12 @@ dialog.cart-drawer{position:fixed;inset-block:0;inset-inline:auto 0;margin:0;wid
 </div>
 </div>
 </section>
+<div class="cart-buttons">
 <p class="cart-return"><a id="continue-shopping" href="#collection">كمّلي التسوق</a></p>
-<div id="cart-actions" class="actions cart-actions" hidden>
+<div id="cart-actions" class="cart-actions" hidden>
 <a class="button" id="cart-checkout" href="?page=checkout&amp;lang=ar">إتمام الطلب</a>
 <button class="edit" id="clear-cart" type="button">إزالة من السلة</button>
+</div>
 </div>
 </dialog>
 </template>
@@ -327,6 +357,9 @@ const assets = {"celeste-cardholder.webp": "data:image/webp;base64,UklGRtasAgBXR
 function initCart() {
 const drawer = document.querySelector('#cart');
 const addButton = document.querySelector('#add-to-cart');
+const mobileAddButton = document.querySelector('#mobile-add');
+const zoomButton = document.querySelector('#zoom-product');
+const imageLightbox = document.querySelector('#image-lightbox');
 const decreaseButton = document.querySelector('#decrease-cart');
 const increaseButton = document.querySelector('#increase-cart');
 const clearButton = document.querySelector('#clear-cart');
@@ -399,6 +432,13 @@ addButton.addEventListener('click', () => {
   increaseQuantity();
   openCart();
 });
+
+mobileAddButton.addEventListener('click', () => {
+  increaseQuantity();
+  openCart();
+});
+
+zoomButton.addEventListener('click', () => imageLightbox.showModal());
 
 headerLink.addEventListener('click', event => {
   event.preventDefault();
